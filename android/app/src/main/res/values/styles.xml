@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Holo.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="CfgTitle">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">#3DE0B0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:paddingLeft">2dp</item>
+    </style>
+
+    <style name="CfgLabel">
+        <item name="android:textSize">9sp</item>
+        <item name="android:textColor">#5E8BAA</item>
+        <item name="android:layout_marginTop">5dp</item>
+        <item name="android:layout_marginBottom">2dp</item>
+    </style>
+
+    <style name="CfgEdit">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">#D8F4FF</item>
+        <item name="android:background">@drawable/edit_tech</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+    </style>
+
+    <style name="CfgCheck">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">#BDE7FA</item>
+    </style>
+
+    <style name="CfgBtn">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">#7FE3FF</item>
+        <item name="android:background">@drawable/btn_tech</item>
+    </style>
+</resources>

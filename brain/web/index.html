@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>小方头 · 智能机器人控制台</title>
+<style>
+  :root{--bg:#f4f6fa;--card:#fff;--line:#e4e8f0;--text:#1d2433;--muted:#6b7689;--accent:#2563eb;--ok:#16a34a;--warn:#d97706;--err:#dc2626;--chip:#eef2ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;font-weight:700}
+  .badge{background:var(--chip);color:var(--accent);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--err);display:inline-block;margin-right:6px}
+  .dot.on{background:var(--ok)}
+  main{max-width:1380px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:1.15fr 1fr 0.9fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+  .card h2{font-size:14px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+  .muted{color:var(--muted);font-size:12px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+  .kv .k{color:var(--muted)}
+  .state{font-size:20px;font-weight:700;letter-spacing:.5px}
+  .state.LISTENING{color:var(--accent)} .state.THINKING{color:var(--warn)} .state.SPEAKING,.state.ACTING{color:var(--ok)} .state.ERROR{color:var(--err)}
+  #cam{width:100%;aspect-ratio:4/3;background:#10151f;border-radius:10px;object-fit:contain;display:block}
+  .cam-empty{width:100%;aspect-ratio:4/3;background:#10151f;border-radius:10px;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;cursor:pointer;color:var(--text);transition:.12s}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{filter:brightness(1.08);color:#fff}
+  button.danger{background:#fef2f2;border-color:#fecaca;color:var(--err);font-weight:700}
+  button.danger:hover{background:var(--err);color:#fff}
+  input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit}
+  .row{display:flex;gap:8px;margin-top:8px}
+  .row button{flex:0 0 auto}
+  #log{height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafbfd;font-size:12.5px}
+  .msg{margin-bottom:8px;line-height:1.5}
+  .msg .who{font-weight:700;color:var(--accent);margin-right:6px}
+  .msg.user .who{color:var(--text)} .msg.vision .who{color:#7c3aed} .msg.system .who{color:var(--muted)}
+  .bar{height:7px;background:#e9edf5;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+  .bar i{display:block;height:100%;background:var(--accent);width:0%;transition:width .3s}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:1100px){main{grid-template-columns:1fr 1fr}} @media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>小方头 · 智能机器人控制台</h1>
+  <span class="badge" id="mode">驱动加载中…</span>
+  <span class="muted"><span class="dot" id="conn"></span><span id="connText">未连接</span></span>
+  <span class="muted" style="margin-left:auto">设备：<b id="dev">xiaofangtou-01</b></span>
+</header>
+<main>
+  <section class="card">
+    <h2>摄像头视野 <span class="muted" id="sceneTag">等待画面</span></h2>
+    <div id="camWrap"><div class="cam-empty">机器人端上线后显示实时画面</div></div>
+    <div class="muted" id="visionText" style="margin-top:10px">视觉识别结果将显示在这里</div>
+  </section>
+
+  <section class="card">
+    <h2>运行状态 <span class="muted" id="uptime">0s</span></h2>
+    <div class="state IDLE" id="state">IDLE</div>
+    <div class="kv" style="margin-top:10px">
+      <span class="k">最近识别</span><span id="asr">—</span>
+      <span class="k">最近回复</span><span id="reply">—</span>
+      <span class="k">动作计数</span><span id="actions">0</span>
+      <span class="k">会话里程</span><span id="dist">0 cm</span>
+      <span class="k">急停保护</span><span id="estop">正常</span>
+    </div>
+    <div class="muted" style="margin-top:14px">移动预算（安全上限）</div>
+    <div class="bar"><i id="budget"></i></div>
+    <h2 style="margin-top:14px">对话测试</h2>
+    <input type="text" id="ask" placeholder="输入指令，例如：向前走30厘米 / 看看前面有什么" />
+    <div class="row">
+      <button class="primary" id="send">发送指令</button>
+      <button id="look">观察视野</button>
+      <button class="danger" id="stop">急停</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>手动控制 <span class="muted">均经安全策略</span></h2>
+    <div class="pad">
+      <div></div><button data-act="move" data-dist="20">前进</button><div></div>
+      <button data-act="turn" data-angle="90">左转</button>
+      <button class="danger" id="stop2">停</button>
+      <button data-act="turn" data-angle="-90">右转</button>
+      <div></div><button data-act="move" data-dist="-20">后退</button><div></div>
+    </div>
+    <div class="grid2">
+      <button data-act="head" data-angle="15">抬头</button>
+      <button data-act="head" data-angle="-15">低头</button>
+      <button data-act="detect" data-color="red">找红色</button>
+      <button data-act="goto" data-color="red">追踪红色</button>
+    </div>
+    <h2 style="margin-top:16px">对话与事件日志</h2>
+    <div id="log"></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id), device='xiaofangtou-01';
+let ws=null;
+function toastLog(role,text){const d=document.createElement('div');d.className='msg '+role;
+  const names={user:'你',assistant:'小方头',vision:'视觉',system:'系统'};
+  d.innerHTML=`<span class="who">${names[role]||role}:</span>${text.replace(/</g,'&lt;')}`;
+  const box=$('log');box.appendChild(d);box.scrollTop=box.scrollHeight;}
+function applyState(s){
+  if(!s)return;
+  const el=$('state');el.className='state '+s.state;el.textContent=s.state;
+  $('asr').textContent=s.last_asr||'—';$('reply').textContent=s.last_reply||'—';
+  $('actions').textContent=s.actions_executed||0;$('dist').textContent=(s.session_distance_cm||0)+' cm';
+  $('uptime').textContent=(s.uptime_s||0)+'s';
+  $('estop').textContent=s.safety&&s.safety.emergency_active?'冷却中':'正常';
+  const total=s.safety?Math.max(1,s.safety.session_distance_cm+s.safety.budget_left_cm):300;
+  $('budget').style.width=Math.min(100,(s.session_distance_cm||0)/total*100)+'%';
+  if(s.scene)$('visionText').textContent=s.scene;
+}
+async function act(action,extra={}){
+  const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({device_id:device,action,...extra})}).then(r=>r.json());
+  if(r.reply)toastLog('assistant',r.reply);
+  if(r.description)toastLog('vision',r.description);
+  if(r.msg&&!r.ok)toastLog('system',r.msg);
+  return r;
+}
+function connect(){
+  const proto=location.protocol==='https:'?'wss':'ws';
+  ws=new WebSocket(`${proto}://${location.host}/ws/console`);
+  ws.onopen=()=>{$('conn').className='dot on';$('connText').textContent='已连接';};
+  ws.onclose=()=>{$('conn').className='dot';$('connText').textContent='断线重连中…';setTimeout(connect,1500);};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);
+    if(m.type==='transcript'&&m.role&&m.text)toastLog(m.role,m.text);
+    else if(m.type==='trigger')toastLog('system','⚡ 触发 '+m.trigger+(m.detail?' · '+m.detail:''));
+    else if(m.type==='media')toastLog('system',m.ok===false?'🖼 素材未找到 '+m.query:'🖼 展示 '+m.query+' · '+(m.duration_s||4)+'s'+(m.cached?' (缓存)':''));
+    else if(m.type==='state')applyState(m);
+    else if(m.type==='vision'){$('visionText').textContent=m.description;$('sceneTag').textContent='已识别';}
+    else if(m.type==='frame'){
+      if(!$('cam').querySelector('img')){$('camWrap').innerHTML='<img id="cam" alt="摄像头画面"/>';}
+      $('cam').src='data:image/jpeg;base64,'+m.jpeg_b64;$('sceneTag').textContent='帧 #'+m.frame_id;
+    }
+  };
+}
+fetch('/health').then(r=>r.json()).then(h=>{$('mode').textContent='驱动: '+h.mode+' · '+(h.robot.name||'未连接');}).catch(()=>{});
+fetch('/api/state').then(r=>r.json()).then(applyState).catch(()=>{});
+$('send').onclick=()=>{const v=$('ask').value.trim();if(v){act('ask',{text:v});$('ask').value='';}};
+$('ask').onkeydown=e=>{if(e.key==='Enter')$('send').click();};
+$('look').onclick=()=>act('look');
+$('stop').onclick=$('stop2').onclick=()=>act('stop');
+document.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>{
+  const p={};for(const k of ['dist','speed','angle','color'])if(b.dataset[k]!==undefined)p[k]=isNaN(+b.dataset[k])?b.dataset[k]:+b.dataset[k];
+  act(b.dataset.act,p);
+});
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# 小方头：永久关闭原厂「充电时不可操作」限制
+# 原理：让 BatteryService 进入 UPDATES STOPPED 并广播 chargePlug=0，
+# 原厂 BatteryStatusReceiver 便不会进入 ChargingState，
+# BatteryActivity 充电桌面、按键事件拦截与 not_usable_in_charging_mode 提示音全部消失。
+# 由 init 直接以 root 启动，不依赖 Magisk / mtk-su 开机提权 / PC 大脑。
+service xft-charge-unplug /system/bin/dumpsys battery unplug
+    user root
+    group root
+    seclabel u:r:shell:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start xft-charge-unplug

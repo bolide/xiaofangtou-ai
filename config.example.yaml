@@ -1,0 +1,141 @@
+# 小方头智能系统 · 配置示例（已脱敏）
+#
+# 用法：cp config.example.yaml config.yaml 后按需修改。
+# 优先级：config.yaml > 本文件（brain/config.py 在 config.yaml 不存在时回退到本文件）。
+# 安全约定：本文件不含任何真实密钥。API Key 一律通过环境变量注入，例如
+#   XFT_LLM_API_KEY=xxx python run_brain.py
+# 可被环境变量覆盖的键见 brain/config.py 的 provider() 与 Settings.load()。
+
+server:
+  host: 0.0.0.0
+  port: 8765
+  web_console: true
+
+# 长期记忆与用户画像（SQLite，运行期生成，不入库）
+memory:
+  db_path: deploy/memory/xft_memory.db
+
+robot:
+  # XRobot 动作中枢地址。固定 USB 回环由 adb forward tcp:8899 tcp:8899 建立；
+  # 若部署在局域网服务器，把实际设备地址填入 xrobot_hosts（不要写进版本库）。
+  xrobot_host: 127.0.0.1
+  xrobot_hosts: ["127.0.0.1"]
+  xrobot_port: 8899
+  # mock = 本地仿真 | no_hardware = 只记录不执行 | xrobot = 真实中枢
+  mode: mock
+  timeout: 15.0
+
+safety:
+  max_move_cm: 60            # 单次最大前进/后退距离（厘米），硬件上限 15cm/s
+  max_speed_cm_s: 12.0
+  max_turn_deg: 180
+  max_turn_speed_deg_s: 90
+  head_min_deg: -25
+  head_max_deg: 23
+  max_session_distance_cm: 600
+  max_actions_per_utterance: 60
+  action_timeout_s: 12
+  stop_keywords: ["停下", "停", "别动", "急停", "stop", "不要动", "站住"]
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_ms: 200
+  vad_energy_threshold: 2000.0   # RMS 阈值（16bit PCM）；实测底噪约 700~1200，说话 2000+
+  silence_ms: 650                # 连续静音多久视为一句话结束
+  max_utterance_ms: 12000
+  require_wake_word: false
+  wake_window_s: 12
+  wake_words: ["小方头", "小芳头", "小房头", "小方投", "小方头儿",
+               "你好小方", "嘿小方", "xiaofangtou"]
+  always_listen: true
+  echo_tail_s: 0.25            # 播完后的回声衰减尾巴；设备端 play_done 会精确提前解除
+  quiet_navigation_note: true
+  prefer_local: true           # 离线时端侧语音优先本地模型，云端不阻塞应答
+  remote_budget_s: 2.5         # 本地优先模式下远程大模型最多等待秒数
+
+triggers:
+  wake_word: true
+  proximity: true
+  timer: true
+  remote_llm: true
+  local_model: true
+  wake_word_text: 小方头
+  proximity_interval_s: 6
+  proximity_min_area: 0.16
+
+navigation:
+  step_s: 1.0                 # 一秒一步：1 步 = 走 1 秒
+  max_segments: 14
+  max_travel_cm: 200
+  max_avoid_tries: 2
+  speed_cm_s: 8
+  scan_timeout_s: 3.0
+  timeout_s: 90
+  check_before_segment: true
+  restore_heading: true
+  focus_settle_s: 1.2
+  focus_micro_cm: 8
+  focus_min_sharpness: 1.0
+
+media:
+  enabled: true
+  duration_s: 4
+  timeout_s: 8
+  max_candidates: 8
+  max_bytes: 3000000
+  max_side: 800
+  # 离线素材：把图片命名为主题词放进 media/library/（如「西瓜.jpg」）即可优先命中
+
+vision:
+  camera_fps_idle: 1.0
+  camera_fps_active: 3.0
+  vlm_max_bytes: 400000
+  local_detectors: ["motion", "color", "face"]
+
+# ── Provider ──────────────────────────────────────────────────────────────
+# 默认全部 mock：克隆仓库后无需任何密钥或模型即可跑通大脑与测试。
+# 生产配置请复制为 config.yaml 再修改，或用 XFT_<PROVIDER>_TYPE / _API_KEY 等环境变量覆盖。
+# 可用类型：
+#   asr : mock | sherpa（需 models/paraformer-zh-small）| openai
+#   llm : mock | openai（DeepSeek OpenAI 兼容端点）
+#   vlm : mock | openai
+#   tts : mock | sherpa（需 models/tts-xiaoya，服务器本地 VITS）| edge | openai
+providers:
+  asr:
+    type: mock
+    model_dir: models/paraformer-zh-small
+    num_threads: 2
+    api_base: https://api.openai.com/v1
+    api_key: ""
+    model: whisper-1
+  llm:
+    type: mock
+    api_base: https://api.deepseek.com
+    api_key: ""                 # 用 XFT_LLM_API_KEY 注入，切勿写死
+    model: deepseek-flash
+    temperature: 0.3
+  vlm:
+    type: mock
+    api_base: https://api.deepseek.com
+    api_key: ""                 # 用 XFT_VLM_API_KEY 注入
+    model: deepseek-flash
+  tts:
+    type: mock
+    model_dir: models/tts-xiaoya
+    speed: 1.0                  # 原生语速，不人为变速
+    gain: 0.9
+    num_threads: 2
+    sid: 0
+    cache_size: 128
+    api_base: https://api.openai.com/v1
+    api_key: ""
+    model: tts-1
+    voice: zh-CN-XiaoyiNeural   # 仅供回落 EdgeTTS 的开发机使用
+
+persona: |
+  你是"小方头"，一台有摄像头、麦克风、喇叭和轮子的可爱桌面机器人。
+  说话简短、亲切、口语化，每次回复尽量不超过 60 个汉字。
+  你可以调用工具控制自己移动、点头、观察周围；涉及移动时必须先确保安全。
+  如果用户要求停下，立刻调用 stop 工具，不要再执行其他动作。
+  看不到或做不到时诚实说明，不要编造看到的内容。

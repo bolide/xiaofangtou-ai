@@ -1,0 +1,41 @@
+# 只对文本源码统一 LF，避免 Windows/Linux 混合换行。
+# 刻意不写 `* text=auto`：资产目录里的词典、tokens、NOTICE.txt 等若被 git 做换行
+# 转换，third_party/ASSETS.sha256 的校验值就会失效。
+# 兜底：未显式声明的文件一律禁止换行转换。Windows 上 core.autocrlf=true 会让
+# Git 把没有 text 属性的词典/清单在 checkout 时转成 CRLF，clone 后资产哈希即失效。
+# 下面的 *.py / *.md 等规则在后面，会按 Git 属性「后覆盖前」的优先级重新启用 text。
+* -text
+*.py         text eol=lf
+*.java       text eol=lf
+*.md         text eol=lf
+*.yaml       text eol=lf
+*.yml        text eol=lf
+*.json       text eol=lf
+*.xml        text eol=lf
+*.sh         text eol=lf
+*.html       text eol=lf
+*.cfg        text eol=lf
+*.ini        text eol=lf
+*.service    text eol=lf
+*.example    text eol=lf
+*.properties text eol=lf
+*.gitignore  text eol=lf
+.gitattributes text eol=lf
+
+# 随仓库分发的二进制资产：显式声明 binary，禁止换行转换与 diff 压缩
+*.onnx  binary
+*.fst   binary
+*.wav   binary
+*.so    binary
+*.jar   binary
+*.aar   binary
+*.apk   binary
+*.exe   binary
+*.dll   binary
+*.bz2   binary
+*.png   binary
+*.jpg   binary
+
+# 如要把编译好的桥接 APK（约 184MB，超过 git 普通对象 100MB 限制）也随仓库分发，
+# 需要安装 git-lfs 后执行：git lfs install && git lfs track "deploy/assets/*.apk"
+# 默认不跟踪，改用 GitHub Release Assets 分发，见 docs/GETTING_STARTED.md

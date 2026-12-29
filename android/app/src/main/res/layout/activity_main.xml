@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#061A33">
+
+    <com.xiaofangtou.ai.FaceView
+        android:id="@+id/faceView"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <!-- 左上角：配置开关 -->
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|left" android:layout_margin="6dp">
+        <Button android:id="@+id/configBtn" android:text="⚙ 配置"
+            android:textSize="11sp" android:textColor="#7FE3FF"
+            android:background="@drawable/btn_tech" android:layout_width="66dp"
+            android:layout_height="30dp" />
+        <TextView android:id="@+id/infoText" android:text="未连接大脑"
+            android:textSize="9sp" android:textColor="#A8D4F0"
+            android:shadowColor="#001022" android:shadowDx="0" android:shadowDy="1"
+            android:shadowRadius="2"
+            android:layout_marginLeft="6dp" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- 右上角：状态 -->
+    <LinearLayout android:orientation="vertical" android:gravity="right"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|right" android:layout_margin="6dp">
+        <TextView android:id="@+id/stateText" android:text="IDLE"
+            android:textSize="11sp" android:textColor="#3DE0B0" android:textStyle="bold"
+            android:shadowColor="#001022" android:shadowDx="0" android:shadowDy="1"
+            android:shadowRadius="2"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/moodText" android:text="NEUTRAL"
+            android:textSize="9sp" android:textColor="#A8D4F0"
+            android:shadowColor="#001022" android:shadowDx="0" android:shadowDy="1"
+            android:shadowRadius="2"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- 右侧中部：系统状态光点（绿=全部正常 / 青=工作中 / 黄=降级 / 红=故障 / 灰=启动中） -->
+    <LinearLayout android:orientation="vertical" android:gravity="center_horizontal"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="right|center_vertical" android:layout_marginRight="7dp">
+        <com.xiaofangtou.ai.StatusLedView android:id="@+id/statusLed"
+            android:layout_width="26dp" android:layout_height="26dp" />
+        <TextView android:id="@+id/statusLabel" android:text="启动中"
+            android:textSize="8sp" android:textColor="#6B8BA8"
+            android:shadowColor="#001022" android:shadowDx="0" android:shadowDy="1"
+            android:shadowRadius="2"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="1dp" />
+    </LinearLayout>
+
+    <!-- 台词：深蓝半透明底板保证在人物衣服上也可读 -->
+    <TextView android:id="@+id/replyText" android:text="你好，我是小方头"
+        android:textSize="12sp" android:textColor="#E4F6FF" android:gravity="center"
+        android:background="@drawable/card_reply" android:maxLines="3"
+        android:shadowColor="#001022" android:shadowDx="0" android:shadowDy="1"
+        android:shadowRadius="2"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:layout_marginBottom="42dp"
+        android:layout_marginLeft="14dp" android:layout_marginRight="14dp" />
+
+    <!-- 底部操作条 -->
+    <LinearLayout android:orientation="horizontal" android:gravity="center"
+        android:layout_width="match_parent" android:layout_height="36dp"
+        android:layout_gravity="bottom" android:layout_marginBottom="3dp"
+        android:layout_marginLeft="4dp" android:layout_marginRight="4dp">
+        <Button android:id="@+id/talkBtn" android:text="说话" android:textSize="10sp"
+            android:textColor="#7FE3FF" android:background="@drawable/btn_tech"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" />
+        <Button android:id="@+id/lookBtn" android:text="识别" android:textSize="10sp"
+            android:textColor="#7FE3FF" android:background="@drawable/btn_tech"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp"
+            android:layout_marginLeft="3dp" />
+        <Button android:id="@+id/faceBtn" android:text="鬼脸" android:textSize="10sp"
+            android:textColor="#7FE3FF" android:background="@drawable/btn_tech"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp"
+            android:layout_marginLeft="3dp" />
+        <Button android:id="@+id/stopBtn" android:text="急停" android:textSize="10sp"
+            android:textColor="#FF7B8F" android:background="@drawable/btn_tech"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp"
+            android:layout_marginLeft="3dp" />
+    </LinearLayout>
+</FrameLayout>

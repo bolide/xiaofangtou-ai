@@ -1,0 +1,6 @@
+id=xft_ai_keeper
+name=XiaoFangTou AI Keeper
+version=1.0.0
+versionCode=100
+author=xiaofangtou-ai
+description=Root-level system controller access, anti-doze, anti-standby and watchdog for XiaoFangTou AI system

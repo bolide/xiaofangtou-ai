@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#040A16">
+
+    <ImageView android:id="@+id/mediaImage"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitCenter" android:adjustViewBounds="true" />
+
+    <!-- 顶部主题标题 -->
+    <TextView android:id="@+id/mediaTitle" android:text="素材展示"
+        android:textSize="16sp" android:textColor="#7FE3FF" android:textStyle="bold"
+        android:shadowColor="#040A16" android:shadowDx="0" android:shadowDy="1"
+        android:shadowRadius="4" android:gravity="center"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="top" android:layout_marginTop="8dp"
+        android:layout_marginLeft="14dp" android:layout_marginRight="14dp" />
+
+    <!-- 底部说明 / 卡片正文 -->
+    <TextView android:id="@+id/mediaCaption" android:text=""
+        android:textSize="12sp" android:textColor="#D8F4FF" android:gravity="center"
+        android:shadowColor="#040A16" android:shadowDx="0" android:shadowDy="1"
+        android:shadowRadius="3" android:maxLines="3"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:layout_marginBottom="28dp"
+        android:layout_marginLeft="14dp" android:layout_marginRight="14dp" />
+
+    <TextView android:id="@+id/mediaHint" android:text=""
+        android:textSize="9sp" android:textColor="#5E8BAA" android:gravity="center"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:layout_marginBottom="6dp" />
+</FrameLayout>

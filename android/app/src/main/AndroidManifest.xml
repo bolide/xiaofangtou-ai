@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaofangtou.ai">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:name="android.hardware.microphone" android:required="true" />
+
+    <application
+        android:allowBackup="true"
+        android:label="小方头"
+        android:theme="@style/AppTheme"
+        android:persistent="true"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:label="小方头"
+            android:screenOrientation="landscape"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ConfigActivity"
+            android:label="小方头 · 配置"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false" />
+        <activity
+            android:name=".MediaActivity"
+            android:label="小方头 · 素材"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false" />
+        <service
+            android:name=".BridgeService"
+            android:exported="false"
+            android:stopWithTask="false" />
+        <receiver android:name=".BootReceiver" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="com.xiaofangtou.ai.AUTO_START" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".SelfTestReceiver" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="com.xiaofangtou.ai.SELF_TEST_SPEAK" />
+                <action android:name="com.xiaofangtou.ai.SELF_TEST_UTTERANCE" />
+                <action android:name="com.xiaofangtou.ai.SELF_TEST_DUMP_WAV" />
+                <action android:name="com.xiaofangtou.ai.SELF_TEST_SPEAK" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

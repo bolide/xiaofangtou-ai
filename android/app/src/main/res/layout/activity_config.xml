@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="#040A16">
+
+    <!-- 顶栏 -->
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        android:layout_width="match_parent" android:layout_height="38dp"
+        android:background="#0A1B30" android:paddingLeft="10dp" android:paddingRight="6dp">
+        <TextView android:text="◈ XFT // SYSTEM CONFIG" android:textSize="12sp"
+            android:textColor="#7FE3FF" android:textStyle="bold"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" />
+        <TextView android:id="@+id/cfgStatus" android:text="● ONLINE" android:textSize="9sp"
+            android:textColor="#3DE0B0" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginRight="8dp" />
+        <Button android:id="@+id/backBtn" android:text="✕" android:textSize="12sp"
+            android:textColor="#7FE3FF" android:background="@drawable/btn_tech"
+            android:layout_width="34dp" android:layout_height="28dp" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="8dp">
+
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- 1 大脑连接 -->
+            <TextView android:text="01 / 大脑连接  BRAIN LINK" style="@style/CfgTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/card_tech"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:text="服务地址  HOST:PORT" style="@style/CfgLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <EditText android:id="@+id/hostEdit" android:hint="127.0.0.1:8765"
+                    android:inputType="textUri" android:singleLine="true" style="@style/CfgEdit"
+                    android:layout_width="match_parent" android:layout_height="36dp" />
+                <TextView android:text="固定 USB 回环 127.0.0.1（局域网 IP 会变，已停用）"
+                    android:textSize="9sp" android:textColor="#5A8FB8"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp" />
+                <TextView android:text="运行模式  RUN MODE" style="@style/CfgLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <Spinner android:id="@+id/runModeSpin"
+                    android:layout_width="match_parent" android:layout_height="36dp"
+                    android:background="@drawable/card_tech" />
+                <LinearLayout android:orientation="horizontal" android:layout_marginTop="6dp"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Button android:id="@+id/testBtn" android:text="测试连接" style="@style/CfgBtn"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" />
+                    <Button android:id="@+id/capsBtn" android:text="能力清单" style="@style/CfgBtn"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp"
+                        android:layout_marginLeft="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2 远程大模型 -->
+            <TextView android:text="02 / 远程大模型  REMOTE LLM" style="@style/CfgTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/card_tech"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <CheckBox android:id="@+id/llmEnabled" android:text="启用远程大模型驱动"
+                    style="@style/CfgCheck" android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+                <CheckBox android:id="@+id/localEnabled" android:text="本地小模型并行（端侧视觉/意图）"
+                    style="@style/CfgCheck" android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+                <TextView android:text="API BASE" style="@style/CfgLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <EditText android:id="@+id/apiBaseEdit" android:hint="https://api.deepseek.com/v1"
+                    android:inputType="textUri" android:singleLine="true" style="@style/CfgEdit"
+                    android:layout_width="match_parent" android:layout_height="36dp" />
+                <TextView android:text="API KEY" style="@style/CfgLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <EditText android:id="@+id/apiKeyEdit" android:hint="sk-..."
+                    android:inputType="textPassword" android:singleLine="true" style="@style/CfgEdit"
+                    android:layout_width="match_parent" android:layout_height="36dp" />
+                <TextView android:text="MODEL" style="@style/CfgLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <EditText android:id="@+id/modelEdit" android:hint="deepseek-chat"
+                    android:inputType="text" android:singleLine="true" style="@style/CfgEdit"
+                    android:layout_width="match_parent" android:layout_height="36dp" />
+                <TextView android:id="@+id/llmHint" android:text="拔线后 Wi-Fi 直连本接口；无网时用端侧 ASR/TTS + 本地意图引擎对话。"
+                    android:textSize="9sp" android:textColor="#5E8BAA"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- 3 主动触发器 -->
+            <TextView android:text="03 / 主动触发  PROACTIVE TRIGGERS" style="@style/CfgTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/card_tech"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <CheckBox android:id="@+id/wakeTrigger" android:text="① 麦克风提示词捕获"
+                    style="@style/CfgCheck" android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+                <TextView android:text="唤醒词 / 提示词" style="@style/CfgLabel"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <EditText android:id="@+id/wakeWordEdit" android:hint="小方头"
+                    android:inputType="text" android:singleLine="true" style="@style/CfgEdit"
+                    android:layout_width="match_parent" android:layout_height="36dp" />
+                <CheckBox android:id="@+id/requireWakeWord" android:text="需先喊唤醒词才回应（关闭＝说话即交流）"
+                    style="@style/CfgCheck" android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+                <TextView android:text="喊『小方头』会亮起聆听表情并应答；开启本项后，窗口内可直接下指令"
+                    android:textSize="9sp" android:textColor="#5E8BAA"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <CheckBox android:id="@+id/proximityTrigger" android:text="② 摄像头识别物品靠近"
+                    style="@style/CfgCheck" android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+                <CheckBox android:id="@+id/timerTrigger" android:text="③ AI 定时任务主动触发"
+                    style="@style/CfgCheck" android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+                <TextView android:text="示例：说『20分钟后告诉我饭煮好了』，到时主动播报"
+                    android:textSize="9sp" android:textColor="#5E8BAA"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <Button android:id="@+id/timersBtn" android:text="查看定时任务" style="@style/CfgBtn"
+                    android:layout_width="match_parent" android:layout_height="30dp"
+                    android:layout_marginTop="5dp" />
+            </LinearLayout>
+
+            <!-- 4 能力清单 -->
+            <TextView android:text="04 / 行为能力  CAPABILITIES" style="@style/CfgTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/card_tech"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/capsText" android:text="加载中…"
+                    android:textSize="10sp" android:textColor="#9FD8EF" android:lineSpacingExtra="3dp"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <Button android:id="@+id/saveBtn" android:text="▣ 保存并同步配置"
+                android:textSize="12sp" android:textColor="#04121F"
+                android:background="@drawable/btn_save" android:layout_width="match_parent"
+                android:layout_height="38dp" android:layout_marginTop="10dp" />
+            <TextView android:text="小方头 · XFT AI SYSTEM v2.0" android:textSize="9sp"
+                android:textColor="#3E6A88" android:gravity="center"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:layout_marginBottom="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

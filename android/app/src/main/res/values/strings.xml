@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小方头</string>
+    <string name="talk">说话</string>
+    <string name="stop">急停</string>
+    <string name="forward">前进</string>
+    <string name="backward">后退</string>
+    <string name="left">左转</string>
+    <string name="right">右转</string>
+    <string name="head_up">抬头</string>
+    <string name="head_down">低头</string>
+    <string name="start">启动</string>
+    <string name="stop_service">停止</string>
+    <string name="settings">配置</string>
+</resources>
